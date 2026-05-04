@@ -1,0 +1,19 @@
+{
+  "name": "school-platform",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/portal-web",
+    "dev:insecure": "set NODE_TLS_REJECT_UNAUTHORIZED=0&& npm run dev -w apps/portal-web",
+    "build": "npm run build -w apps/portal-web",
+    "start": "npm run start -w apps/portal-web",
+    "lint": "npm run lint -w apps/portal-web",
+    "dev:portal": "npm run dev -w apps/portal-web",
+    "build:portal": "npm run build -w apps/portal-web",
+    "start:portal": "npm run start -w apps/portal-web"
+  }
+}
