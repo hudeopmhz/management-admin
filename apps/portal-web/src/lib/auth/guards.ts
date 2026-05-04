@@ -47,3 +47,27 @@ export async function requireAdmissionsManager(schoolId: string): Promise<School
 
   return { me };
 }
+
+export async function requireSisManager(schoolId: string): Promise<SchoolAdminGuardResult> {
+  const me = await getAuthMe();
+
+  if (!me) {
+    throw new Error("AUTH_REQUIRED");
+  }
+
+  const belongsToSchool = me.schools.some((school) => school.id === schoolId);
+  if (!belongsToSchool) {
+    throw new Error("TENANT_MISMATCH");
+  }
+
+  const canManageSis =
+    me.roles.includes("school_admin") ||
+    me.roles.includes("super_admin") ||
+    me.roles.includes("registrar");
+
+  if (!canManageSis) {
+    throw new Error("FORBIDDEN");
+  }
+
+  return { me };
+}

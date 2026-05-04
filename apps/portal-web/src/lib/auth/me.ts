@@ -35,6 +35,14 @@ export async function getAuthMe(): Promise<AuthMePayload | null> {
     return null;
   }
 
+  const { error: parentMembershipError } = await supabase.rpc("ensure_parent_membership_for_user", {
+    p_user_id: user.id
+  });
+
+  if (parentMembershipError) {
+    console.warn("Parent membership auto-heal failed:", parentMembershipError.message);
+  }
+
   const { data: profile } = await supabase
     .from("user_profiles")
     .select("id, full_name")
@@ -73,13 +81,28 @@ export async function getAuthMe(): Promise<AuthMePayload | null> {
     }
   }
 
-  const devSchoolId = "11111111-1111-1111-1111-111111111111";
-  const schools = uniqueSchoolIds.map((schoolId) => {
-    return {
-      id: schoolId,
-      name: schoolId === devSchoolId ? "Dev School" : "Unknown School"
-    };
-  });
+  const schoolNameById = new Map<string, string>();
+
+  if (uniqueSchoolIds.length > 0) {
+    const { data: schoolsData, error: schoolsError } = await supabase
+      .from("schools")
+      .select("id, name")
+      .in("id", uniqueSchoolIds)
+      .returns<Array<{ id: string; name: string }>>();
+
+    if (schoolsError) {
+      throw new Error(`Failed to fetch schools: ${schoolsError.message}`);
+    }
+
+    for (const school of schoolsData ?? []) {
+      schoolNameById.set(school.id, school.name);
+    }
+  }
+
+  const schools = uniqueSchoolIds.map((schoolId) => ({
+    id: schoolId,
+    name: schoolNameById.get(schoolId) ?? "Unknown School"
+  }));
 
   const requestedActiveSchool = process.env.DEV_ACTIVE_SCHOOL_ID;
   const activeSchoolId =

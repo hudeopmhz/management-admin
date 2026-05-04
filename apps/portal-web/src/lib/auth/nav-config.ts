@@ -36,6 +36,16 @@ export const navConfig: NavItem[] = [
     roles: ["super_admin", "school_admin"]
   },
   {
+    label: "Admin Students",
+    href: "/admin/students",
+    roles: ["super_admin", "school_admin", "registrar"]
+  },
+  {
+    label: "Admin Academics",
+    href: "/admin/academics",
+    roles: ["super_admin", "school_admin", "registrar"]
+  },
+  {
     label: "Admissions",
     href: "/staff/admissions/enquiries",
     roles: ["super_admin", "school_admin", "registrar"]

@@ -106,6 +106,8 @@ Apply new Slice 2 SQL files in order:
 - supabase/migrations/2026050310_parent_invite_accept.sql
 - supabase/migrations/2026050311_rls_helper_security_definer.sql
 - supabase/migrations/2026050312_parent_invite_accept_fix_ambiguous.sql
+- supabase/migrations/2026050321_parent_invite_assign_parent_role_fix.sql
+- supabase/migrations/2026050322_parent_membership_auto_heal.sql
 
 New admin pages:
 
@@ -131,3 +133,22 @@ New admissions pages:
 
 - /enquiry
 - /staff/admissions/enquiries
+
+## Slice 4 included
+
+- Students CRUD foundation
+- Guardian linking foundation
+- Academic years and classes setup
+- Class teacher assignment
+- Enrollment foundation
+
+Apply new Slice 4 SQL files in order:
+
+- supabase/migrations/2026050318_sis_academics_enrollments_foundation.sql
+- supabase/migrations/2026050319_sis_academics_enrollments_rls.sql
+- supabase/migrations/2026050320_sis_academics_enrollments_grants.sql
+
+New SIS and Academics pages:
+
+- /admin/students
+- /admin/academics

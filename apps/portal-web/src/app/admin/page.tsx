@@ -31,6 +31,18 @@ export default async function AdminPlaceholderPage() {
         >
           Manage Parents
         </Link>
+        <Link
+          href="/admin/students"
+          style={{ background: "#fff", border: "1px solid #d5e0f0", borderRadius: 10, padding: 12 }}
+        >
+          Manage Students
+        </Link>
+        <Link
+          href="/admin/academics"
+          style={{ background: "#fff", border: "1px solid #d5e0f0", borderRadius: 10, padding: 12 }}
+        >
+          Manage Academics
+        </Link>
       </div>
     </PortalShell>
   );
