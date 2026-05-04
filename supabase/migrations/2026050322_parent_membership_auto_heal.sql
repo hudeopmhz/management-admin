@@ -1,5 +1,5 @@
 create or replace function public.ensure_parent_membership_for_user(p_user_id uuid)
-returns table(school_id uuid, role_id uuid)
+returns void
 language plpgsql
 security definer
 set search_path = public
@@ -22,12 +22,6 @@ begin
   from public.parents p
   where p.user_id = p_user_id
   on conflict (school_id, user_id, role_id) do nothing;
-
-  return query
-  select ur.school_id, ur.role_id
-  from public.user_roles ur
-  where ur.user_id = p_user_id
-    and ur.role_id = v_role_id;
 end;
 $$;
 

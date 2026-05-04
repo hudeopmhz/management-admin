@@ -108,6 +108,7 @@ Apply new Slice 2 SQL files in order:
 - supabase/migrations/2026050312_parent_invite_accept_fix_ambiguous.sql
 - supabase/migrations/2026050321_parent_invite_assign_parent_role_fix.sql
 - supabase/migrations/2026050322_parent_membership_auto_heal.sql
+- supabase/migrations/2026050327_parent_membership_auto_heal_ambiguity_fix.sql
 
 New admin pages:
 
@@ -152,3 +153,42 @@ New SIS and Academics pages:
 
 - /admin/students
 - /admin/academics
+
+## Slice 5 included
+
+- Fee plans foundation
+- Invoice creation foundation
+- Manual payment recording foundation
+- Invoice items with automatic invoice total recalculation
+- Parent billing read page
+- Invoice item edit/delete APIs
+- Partial payment tracking (amount_paid, balance_due, partial status)
+- Receipt record auto-creation on successful payment
+- Parent-submitted payments with admin verification flow
+
+Apply new Slice 5 SQL files in order:
+
+- supabase/migrations/2026050323_billing_foundation.sql
+- supabase/migrations/2026050324_billing_rls.sql
+- supabase/migrations/2026050325_billing_grants.sql
+- supabase/migrations/2026050326_billing_invoice_items_totals_and_abac_fix.sql
+- supabase/migrations/2026050328_billing_balances_receipts_items_crud.sql
+- supabase/migrations/2026050329_parent_payments_admin_verify.sql
+- supabase/migrations/2026050330_payments_parent_submit_rls_fix.sql
+- supabase/migrations/2026050331_invoice_recalc_preserve_base_amount_fix.sql
+- supabase/migrations/2026050332_billing_recurring_student_fee_structures.sql
+- supabase/migrations/2026050333_billing_recurring_generation_rls_grants.sql
+
+New billing page:
+
+- /admin/billing
+- /parent
+
+Recurring billing notes:
+
+- Student monthly fee structures can be created in /admin/billing.
+- Admin can run monthly invoice generation manually from /admin/billing.
+- API endpoint for manual generation: POST /api/schools/:schoolId/billing/monthly-generate
+- Cron endpoint for first-of-month automation: POST /api/cron/billing/monthly
+- Cron endpoint requires header x-cron-secret matching BILLING_CRON_SECRET.
+- Cron endpoint uses SUPABASE_SERVICE_ROLE_KEY on the server. Do not expose it in browser/client env vars.

@@ -43,6 +43,12 @@ export default async function AdminPlaceholderPage() {
         >
           Manage Academics
         </Link>
+        <Link
+          href="/admin/billing"
+          style={{ background: "#fff", border: "1px solid #d5e0f0", borderRadius: 10, padding: 12 }}
+        >
+          Manage Billing
+        </Link>
       </div>
     </PortalShell>
   );
